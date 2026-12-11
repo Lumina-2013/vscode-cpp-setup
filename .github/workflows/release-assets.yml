@@ -1,0 +1,34 @@
+name: Upload release assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build package zip
+        run: |
+          mkdir -p package/vscode-cpp-setup
+          cp setup-vscode-cpp.ps1 setup.bat 一键配置文件夹.bat README.md package/vscode-cpp-setup/
+          cd package
+          zip -r ../vscode-cpp-setup-v1.0.0.zip vscode-cpp-setup
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "一键配置文件夹.bat" setup-any-folder.bat
+          gh release upload v1.0.0 \
+            vscode-cpp-setup-v1.0.0.zip \
+            setup-vscode-cpp.ps1 \
+            setup.bat \
+            setup-any-folder.bat \
+            "一键配置文件夹.bat" \
+            --clobber
