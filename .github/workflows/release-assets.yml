@@ -20,6 +20,11 @@ jobs:
           cd package
           zip -r ../vscode-cpp-setup-v1.0.0.zip vscode-cpp-setup
 
+      - name: Remove duplicate auto-named asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete-asset v1.0.0 default.bat --yes || true
+
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,5 +35,4 @@ jobs:
             setup-vscode-cpp.ps1 \
             setup.bat \
             setup-any-folder.bat \
-            "一键配置文件夹.bat" \
             --clobber
